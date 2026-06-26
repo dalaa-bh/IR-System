@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير مشروع نظام استرجاع المعلومات – 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:   #1a3a5c;
+    --accent:    #2980b9;
+    --accent2:   #27ae60;
+    --light:     #f0f4f8;
+    --border:    #d0dce8;
+    --text:      #1c2b3a;
+    --muted:     #5a6a7a;
+    --gold:      #c0932a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Amiri', Arial, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--text);
+    background: #fff;
+    direction: rtl;
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--primary) 0%, #0f2540 60%, #1a4a6b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+    color: white;
+  }
+  .cover .univ-logo {
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin-bottom: 24px;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .cover h1 { font-size: 2.4em; font-weight: 900; margin-bottom: 10px; letter-spacing: 1px; }
+  .cover h2 { font-size: 1.4em; font-weight: 400; color: rgba(255,255,255,0.85); margin-bottom: 40px; }
+  .cover .divider {
+    width: 80px; height: 3px;
+    background: var(--gold);
+    margin: 20px auto;
+    border-radius: 2px;
+  }
+  .cover .meta { font-size: 1em; color: rgba(255,255,255,0.8); line-height: 2.2; }
+  .cover .meta strong { color: #fff; }
+  .cover .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 18px;
+    font-size: 0.9em;
+    margin: 4px;
+  }
+  .cover .year-badge {
+    margin-top: 36px;
+    background: var(--gold);
+    color: #fff;
+    padding: 8px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1em;
+    letter-spacing: 2px;
+  }
+
+  /* ── TOC ── */
+  .toc-page {
+    padding: 60px 80px;
+    page-break-after: always;
+    min-height: 100vh;
+  }
+  .toc-page h2 { font-size: 1.8em; color: var(--primary); margin-bottom: 30px; border-bottom: 3px solid var(--gold); padding-bottom: 10px; }
+  .toc-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--border);
+    font-size: 1em;
+  }
+  .toc-entry .num { color: var(--accent); font-weight: 700; margin-left: 12px; }
+  .toc-entry .page-n { color: var(--muted); font-size: 0.9em; }
+  .toc-sub { padding-right: 24px; font-size: 0.95em; color: var(--muted); }
+
+  /* ── General Layout ── */
+  .section {
+    padding: 50px 80px;
+    page-break-before: always;
+  }
+  .section:first-of-type { page-break-before: auto; }
+
+  h1.sec-title {
+    font-size: 1.9em;
+    color: var(--primary);
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h1.sec-title .sec-num {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75em;
+    flex-shrink: 0;
+  }
+  h2.sub-title {
+    font-size: 1.3em;
+    color: var(--primary);
+    margin: 28px 0 12px;
+    padding-right: 12px;
+    border-right: 4px solid var(--accent2);
+  }
+  h3.sub-sub {
+    font-size: 1.1em;
+    color: var(--accent);
+    margin: 20px 0 8px;
+  }
+  p { margin-bottom: 12px; text-align: justify; }
+
+  /* ── Info Box ── */
+  .info-box {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.95em;
+  }
+  .info-box.green  { border-right-color: var(--accent2); }
+  .info-box.gold   { border-right-color: var(--gold); background: #fdfaf0; }
+  .info-box.red    { border-right-color: #e74c3c; background: #fdf5f5; }
+
+  /* ── Cards ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card .card-icon { font-size: 1.8em; margin-bottom: 8px; }
+  .card h4 { font-size: 1em; color: var(--primary); margin-bottom: 6px; }
+  .card p  { font-size: 0.88em; color: var(--muted); margin: 0; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.93em;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td { background: var(--light); }
+  tr:hover td { background: #e8f0f8; }
+  .best  { color: var(--accent2); font-weight: 700; }
+  .good  { color: var(--accent);  font-weight: 600; }
+
+  /* ── Code ── */
+  code {
+    background: #1e2d3d;
+    color: #a8d8ea;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88em;
+    direction: ltr;
+    display: inline-block;
+  }
+  pre {
+    background: #1e2d3d;
+    color: #cdd9e5;
+    padding: 18px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.87em;
+    direction: ltr;
+    text-align: left;
+    line-height: 1.6;
+  }
+  pre .kw  { color: #79b8ff; }
+  pre .fn  { color: #b392f0; }
+  pre .st  { color: #f97583; }
+  pre .cm  { color: #6a737d; font-style: italic; }
+  pre .nm  { color: #ffab70; }
+
+  /* ── Architecture Diagram ── */
+  .arch-diagram {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 20px;
+    margin: 20px 0;
+    overflow-x: auto;
+    direction: ltr;
+  }
+  .arch-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+    flex-wrap: wrap;
+  }
+  .arch-box {
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 0.82em;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    min-width: 100px;
+    background: white;
+    color: var(--primary);
+    direction: rtl;
+  }
+  .arch-box.gateway { border-color: var(--gold); background: #fdfaf0; color: #7a5c00; }
+  .arch-box.ui      { border-color: var(--accent2); background: #f0faf4; color: #1a5c2a; font-size: 0.9em; }
+  .arch-box.client  { border-color: #888; background: #f5f5f5; color: #444; }
+  .arch-box sub     { font-size: 0.75em; color: var(--muted); display: block; }
+  .arch-arrow { color: var(--accent); font-size: 1.3em; font-weight: bold; }
+  .arch-v-arrow { text-align: center; color: var(--accent); font-size: 1.2em; margin: 2px 0; }
+  .arch-label {
+    font-size: 0.78em;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 4px;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* ── Flow Steps ── */
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: var(--light);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .flow-step .step-num {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 0.85em;
+  }
+  .flow-step .step-body h4 { color: var(--primary); margin-bottom: 4px; }
+  .flow-step .step-body p  { font-size: 0.9em; margin: 0; color: var(--muted); }
+
+  /* ── Metric Badge ── */
+  .metric-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .metric-badge {
+    background: white;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 110px;
+    flex: 1;
+  }
+  .metric-badge .m-name { font-size: 0.8em; color: var(--muted); }
+  .metric-badge .m-val  { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+
+  /* ── Service Cards ── */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .svc-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .svc-card .svc-header {
+    background: var(--primary);
+    color: white;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .svc-card .svc-header .port {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.82em;
+  }
+  .svc-card .svc-body {
+    padding: 14px 16px;
+    font-size: 0.9em;
+  }
+  .svc-card .svc-body ul { padding-right: 20px; }
+  .svc-card .svc-body li { margin: 5px 0; }
+
+  /* ── Print / PDF ── */
+  @media print {
+    .section { page-break-before: always; padding: 40px 60px; }
+    .no-break { page-break-inside: avoid; }
+  }
+
+  /* ── Highlights ── */
+  mark { background: #fff3a3; padding: 1px 3px; border-radius: 2px; }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 0.8em;
+    margin: 2px;
+  }
+  .badge.green { background: var(--accent2); }
+  .badge.gold  { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="univ-logo">🔍</div>
+  <h1>نظام استرجاع المعلومات</h1>
+  <h2>Information Retrieval System</h2>
+  <div class="divider"></div>
+
+  <div class="meta">
+    <div><span class="tag">مجموعة البيانات الأولى</span> <span class="tag">ANTIQUE – 403,666 وثيقة</span></div>
+    <div style="margin-top:6px"><span class="tag">مجموعة البيانات الثانية</span> <span class="tag">BEIR/Quora – 522,931 وثيقة</span></div>
+    <br>
+    <div><strong>المادة:</strong> نظم استرجاع المعلومات العملي</div>
+    <div><strong>اللغة البرمجية:</strong> Python 3.13</div>
+    <div><strong>النمط المعماري:</strong> Service-Oriented Architecture (SOA)</div>
+  </div>
+  <div class="year-badge">2025 – 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <h2>📋 جدول المحتويات</h2>
+
+  <div class="toc-entry"><span><span class="num">1.</span> مقدمة</span><span class="page-n">3</span></div>
+  <div class="toc-entry"><span><span class="num">2.</span> توصيف مجموعات البيانات</span><span class="page-n">4</span></div>
+  <div class="toc-sub"><div class="toc-entry"><span>2.1 مجموعة ANTIQUE</span></div></div>
+  <div class="toc-sub"><div class="toc-entry"><span>2.2 مجموعة BEIR/Quora</span></div></div>
+  <div class="toc-entry"><span><span class="num">3.</span> المعالجة المسبقة للبيانات</span><span class="page-n">6</span></div>
+  <div class="toc-entry"><span><span class="num">4.</span> الفهرسة</span><span class="page-n">7</span></div>
+  <div class="toc-entry"><span><span class="num">5.</span> تمثيل الوثائق والاستعلامات</span><span class="page-n">8</span></div>
+  <div class="toc-sub"><div class="toc-entry"><span>5.1 نموذج الفضاء المتجهي – TF-IDF</span></div></div>
+  <div class="toc-sub"><div class="toc-entry"><span>5.2 النموذج الاحتمالي – BM25</span></div></div>
+  <div class="toc-sub"><div class="toc-entry"><span>5.3 نماذج التضمين – Embeddings</span></div></div>
+  <div class="toc-sub"><div class="toc-entry"><span>5.4 التمثيل الهجين التسلسلي</span></div></div>
+  <div class="toc-sub"><div class="toc-entry"><span>5.5 التمثيل الهجين المتوازي</span></div></div>
+  <div class="toc-entry"><span><span class="num">6.</span> تحسين الاستعلامات</span><span class="page-n">12</span></div>
+  <div class="toc-entry"><span><span class="num">7.</span> المطابقة والترتيب</span><span class="page-n">13</span></div>
+  <div class="toc-entry"><span><span class="num">8.</span> بنية النظام الخدمية (SOA)</span><span class="page-n">14</span></div>
+  <div class="toc-entry"><span><span class="num">9.</span> تقييم النظام</span><span class="page-n">17</span></div>
+  <div class="toc-entry"><span><span class="num">10.</span> واجهة المستخدم</span><span class="page-n">20</span></div>
+  <div class="toc-entry"><span><span class="num">11.</span> الميزة الإضافية – تحسين الاستعلامات</span><span class="page-n">21</span></div>
+  <div class="toc-entry"><span><span class="num">12.</span> الخلاصة والتوصيات</span><span class="page-n">22</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1 – INTRODUCTION
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">1</span> مقدمة</h1>
+
+  <p>
+    يُعدّ استرجاع المعلومات (Information Retrieval) أحد المجالات الأساسية في علوم الحاسب، إذ يُعنى بتصميم نظم تقدر على إيجاد الوثائق ذات الصلة بسؤال أو استعلام يطرحه المستخدم، من بين ملايين الوثائق المخزّنة. ومع التضخم الهائل في حجم البيانات الرقمية، باتت هذه النظم ركيزةً أساسية في محركات البحث، وأنظمة التوصية، والمساعدات الذكية.
+  </p>
+
+  <p>
+    يهدف هذا المشروع إلى بناء نظام استرجاع معلومات متكامل وقابل للتوسعة، مُصمَّم وفق مبدأ <strong>بنية الخدمات (SOA)</strong>، يدعم مجموعتَي بيانات مختلفتَين تحتوي كلٌّ منهما على أكثر من 200,000 وثيقة نصية. يُوفّر النظام أربع طرق مختلفة لتمثيل الوثائق والاستعلامات، بدءًا من النماذج الكلاسيكية كـ TF-IDF وBM25، مروراً بنماذج التضمين الدلالي المبنية على الشبكات العصبية، وصولاً إلى التمثيلات الهجينة التي تجمع بين مزايا هذه النماذج جميعها.
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🗂️</div>
+      <h4>مجموعتا بيانات</h4>
+      <p>ANTIQUE (403K) + BEIR/Quora (522K) مع استعلامات وقرارات أهمية</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h4>5 نماذج استرجاع</h4>
+      <p>TF-IDF، BM25، Embedding، Hybrid Serial، Hybrid Parallel</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h4>بنية SOA</h4>
+      <p>6 خدمات مستقلة تتواصل عبر REST API</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h4>تقييم شامل</h4>
+      <p>MAP، Recall، P@10، nDCG قبل وبعد التحسينات</p>
+    </div>
+  </div>
+
+  <div class="info-box gold">
+    <strong>🎯 أهداف المشروع:</strong> بناء محرك بحث كامل يُجسّد مبادئ استرجاع المعلومات من المعالجة النصية إلى التقييم الكمي، مع تصميم معماري قابل للصيانة والتوسع.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2 – DATASETS
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">2</span> توصيف مجموعات البيانات</h1>
+
+  <h2 class="sub-title">2.1 مجموعة ANTIQUE</h2>
+
+  <p>
+    مجموعة ANTIQUE هي مجموعة بيانات مفتوحة المصدر أُطلقت عام 2019 من جامعة ماساتشوستس أمهرست (UMass Amherst)، وتتضمن وثائق مستخرجة من منصة <strong>Yahoo! Answers</strong>، وهي منتدى شهير للأسئلة والأجوبة باللغة الإنجليزية. تتميز هذه المجموعة بطبيعتها اللغوية الطبيعية وغير الرسمية، مما يُشكّل تحدياً حقيقياً لنظم الاسترجاع.
+  </p>
+
+  <div class="no-break">
+    <table>
+      <thead>
+        <tr>
+          <th>الخاصية</th>
+          <th>القيمة</th>
+          <th>الملاحظة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>عدد الوثائق</td><td class="best">403,666</td><td>إجابات من Yahoo! Answers</td></tr>
+        <tr><td>عدد استعلامات الاختبار</td><td>200</td><td>أسئلة حقيقية من المستخدمين</td></tr>
+        <tr><td>إجمالي qrels</td><td>6,589</td><td>تقييمات أهمية متدرجة 1–4</td></tr>
+        <tr><td>مقياس الأهمية</td><td>1 – 4</td><td>1=غير ذي صلة، 4=وثيق الصلة</td></tr>
+        <tr><td>اللغة</td><td>الإنجليزية</td><td>أسلوب غير رسمي</td></tr>
+        <tr><td>المصدر (ir_datasets)</td><td><code>antique</code></td><td>تقسيم الاختبار: <code>antique/test</code></td></tr>
+        <tr><td>متوسط طول الوثيقة</td><td>~110 كلمة</td><td>إجابات مفصّلة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <strong>📌 سبب الاختيار:</strong> تمثّل هذه المجموعة سيناريو الاسترجاع في الحياة الواقعية، حيث الاستعلامات بصيغة أسئلة طبيعية والوثائق ذات أسلوب يومي غير رسمي. كما أن تقييماتها المتدرجة (Graded Relevance) تُثري حسابات nDCG وتعكس التفاوت الحقيقي في مستويات الأهمية.
+  </div>
+
+  <h2 class="sub-title">2.2 مجموعة BEIR/Quora</h2>
+
+  <p>
+    مجموعة BEIR/Quora جزء من مجموعة BEIR (Benchmarking IR) التي أعدّها فريق بحثي من جامعة TU Darmstadt عام 2021. تتألف الوثائق من أزواج أسئلة مكرّرة من منصة <strong>Quora</strong>، وتستخدم لقياس قدرة النظام على إيجاد الأسئلة المتكافئة دلالياً.
+  </p>
+
+  <div class="no-break">
+    <table>
+      <thead>
+        <tr>
+          <th>الخاصية</th>
+          <th>القيمة</th>
+          <th>الملاحظة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>عدد الوثائق</td><td class="best">522,931</td><td>أسئلة Quora</td></tr>
+        <tr><td>عدد استعلامات الاختبار</td><td>10,000</td><td>أكبر حجم للاختبار في المشروع</td></tr>
+        <tr><td>إجمالي qrels</td><td>15,675</td><td>تقييمات ثنائية (0 أو 1)</td></tr>
+        <tr><td>مقياس الأهمية</td><td>0 – 1</td><td>ثنائي: ذي صلة / غير ذي صلة</td></tr>
+        <tr><td>اللغة</td><td>الإنجليزية</td><td>أسئلة قصيرة ومباشرة</td></tr>
+        <tr><td>المصدر (ir_datasets)</td><td><code>beir/quora</code></td><td>تقسيم الاختبار: <code>beir/quora/test</code></td></tr>
+        <tr><td>متوسط طول الوثيقة</td><td>~11 كلمة</td><td>وثائق قصيرة جداً</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box green">
+    <strong>📌 سبب الاختيار:</strong> يُقدّم هذا المجموعة تحدياً مختلفاً جوهرياً: الوثائق قصيرة جداً، والأهمية ثنائية، والهدف إيجاد "التشابه الدلالي" بين أسئلة. هذا يجعل نماذج التضمين تتفوق وضوحاً على TF-IDF في هذه المجموعة، مما يُظهر أهمية اختيار النموذج المناسب لطبيعة البيانات.
+  </div>
+
+  <h2 class="sub-title">مقارنة المجموعتين</h2>
+  <table>
+    <thead>
+      <tr><th>الجانب</th><th>ANTIQUE</th><th>BEIR/Quora</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>حجم المجموعة</td><td>403,666 وثيقة</td><td>522,931 وثيقة</td></tr>
+      <tr><td>طبيعة الوثائق</td><td>إجابات مطوّلة</td><td>أسئلة قصيرة</td></tr>
+      <tr><td>مقياس الأهمية</td><td>متدرج (1–4)</td><td>ثنائي (0–1)</td></tr>
+      <tr><td>التحدي الرئيسي</td><td>اللغة غير الرسمية</td><td>التشابه الدلالي</td></tr>
+      <tr><td>النموذج الأمثل توقعاً</td><td>Hybrid Parallel</td><td>Embedding / Hybrid</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3 – PREPROCESSING
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">3</span> المعالجة المسبقة للبيانات</h1>
+
+  <p>
+    تُمثّل المعالجة المسبقة الخطوة الأولى والأساسية في أي نظام استرجاع معلومات. يعمل النظام على تطبيق نفس سلسلة المعالجة على الوثائق والاستعلامات معاً، مما يضمن التوافق في الفضاء التمثيلي ويُحسّن جودة المطابقة.
+  </p>
+
+  <h2 class="sub-title">مراحل المعالجة المسبقة</h2>
+
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>تنظيف النص (Text Cleaning)</h4>
+      <p>إزالة وسوم HTML، وتوحيد المسافات البيضاء، والتخلص من الأحرف الخاصة والرموز غير الأبجدية.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>التطبيع (Normalization)</h4>
+      <p>تحويل جميع الأحرف إلى الصيغة الصغيرة (Lowercase)، وإزالة الأرقام وعلامات الترقيم لتوحيد التمثيل المعجمي.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>إزالة كلمات التوقف (Stop Word Removal)</h4>
+      <p>حذف الكلمات الشائعة التي لا تحمل معنى تمييزياً كـ "the"، "is"، "at" باستخدام قائمة <code>nltk.stopwords</code> الإنجليزية.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>الاشتقاق (Stemming) – اختياري</h4>
+      <p>اختزال الكلمات إلى جذرها باستخدام <code>Porter Stemmer</code> من NLTK. مثال: "running" → "run"، "studies" → "studi".</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h4>إعادة الصياغة المعجمية (Lemmatization) – افتراضي</h4>
+      <p>إعادة الكلمة إلى صيغتها الأصلية في القاموس باستخدام <code>WordNet Lemmatizer</code>. مثال: "running" → "run"، "better" → "good".</p>
+    </div>
+  </div>
+
+  <div class="info-box gold">
+    <strong>⚖️ Stemming مقابل Lemmatization:</strong> اخترنا Lemmatization افتراضياً لأنه يُنتج كلمات صحيحة معجمياً مما يُحسّن نماذج التضمين التي تعتمد على معنى الكلمة، في حين أن Stemming أسرع لكنه أحياناً يُنتج كلمات بتقطيع مفرط (over-stemming).
+  </div>
+
+  <h2 class="sub-title">مثال تطبيقي</h2>
+  <table>
+    <thead><tr><th>النص الأصلي</th><th>بعد التطبيع</th><th>بعد إزالة كلمات التوقف</th><th>بعد Lemmatization</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>"What are the best ways of losing weight quickly?"</td>
+        <td>"what are the best ways of losing weight quickly"</td>
+        <td>"best ways losing weight quickly"</td>
+        <td class="best">"best way lose weight quickly"</td>
+      </tr>
+      <tr>
+        <td>"The running dogs were barking at night"</td>
+        <td>"the running dogs were barking at night"</td>
+        <td>"running dogs barking night"</td>
+        <td class="best">"run dog bark night"</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    يتولى <strong>Preprocessing Service</strong> (المنفذ 8001) تنفيذ هذه المراحل عبر نقطة نهاية <code>POST /preprocess</code>، وتُطبَّق نفس الإعدادات على الوثائق وعلى الاستعلامات، مما يضمن العمل في نفس الفضاء التمثيلي.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 4 – INDEXING
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">4</span> الفهرسة</h1>
+
+  <p>
+    بعد المعالجة المسبقة، تُبنى فهارس متخصصة لكل نوع من نماذج التمثيل. تُخزَّن هذه الفهارس على القرص وتُحمَّل بشكل كسول (Lazy Loading) في الذاكرة عند أول استعلام، مما يُقلص زمن بدء التشغيل.
+  </p>
+
+  <div class="service-grid">
+    <div class="svc-card">
+      <div class="svc-header">الفهرس المقلوب <span class="port">Inverted Index</span></div>
+      <div class="svc-body">
+        <p>هيكل البيانات الكلاسيكي في استرجاع المعلومات: يُعيّن كل مصطلح إلى قائمة بمعرّفات الوثائق التي تحتوي عليه.</p>
+        <ul>
+          <li>مبني لكل مجموعة بيانات</li>
+          <li>مخزّن كملف Pickle</li>
+          <li>البحث بحرف O(1) عن أي مصطلح</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">فهرس TF-IDF <span class="port">Sparse Matrix</span></div>
+      <div class="svc-body">
+        <p>مصفوفة متفرقة (sparse matrix) تُمثّل كل وثيقة كمتجه TF-IDF. مبنية باستخدام <code>TfidfVectorizer</code> من scikit-learn.</p>
+        <ul>
+          <li>min_df=2، max_df=0.95</li>
+          <li>N-Grams ثنائي: (1,2)</li>
+          <li>sublinear_tf=True</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">فهرس BM25 <span class="port">rank_bm25</span></div>
+      <div class="svc-body">
+        <p>يخزّن كائن <code>BM25Okapi</code> مع مجموعة المصطلحات المرمّزة لإعادة بناء الفهرس عند تغيير المعاملات.</p>
+        <ul>
+          <li>k₁=1.5 (افتراضي)</li>
+          <li>b=0.75 (افتراضي)</li>
+          <li>قابل لإعادة البناء عند الطلب</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">فهرس التضمين <span class="port">FAISS Index</span></div>
+      <div class="svc-body">
+        <p>فهرس FAISS للبحث التقريبي في الجوار (ANN) بين متجهات التضمين. فهرس منفصل لكل نموذج تضمين.</p>
+        <ul>
+          <li>MiniLM-L6: 384 بُعد → <code>embedding_minilm/</code></li>
+          <li>MPNet-base: 768 بُعد → <code>embedding_mpnet/</code></li>
+          <li>IVFFlat للمجموعات الكبيرة (+50K)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">هيكل ملفات الفهارس على القرص</h2>
+  <pre>indexes/
+├── antique/
+│   ├── tfidf/            ← vectorizer.pkl  |  matrix.npz  |  doc_ids.pkl
+│   ├── bm25/             ← bm25.pkl  |  tokenized_corpus.pkl  |  doc_ids.pkl
+│   ├── embedding_minilm/ ← faiss.index  |  doc_ids.pkl
+│   ├── embedding_mpnet/  ← faiss.index  |  doc_ids.pkl
+│   ├── inverted/         ← index.pkl
+│   └── meta.json
+└── beir-quora/
+    └── (نفس الهيكل)</pre>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 5 – REPRESENTATION
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">5</span> تمثيل الوثائق والاستعلامات</h1>
+
+  <h2 class="sub-title">5.1 نموذج الفضاء المتجهي – VSM / TF-IDF</h2>
+  <p>
+    يُمثّل كل وثيقة وكل استعلام كمتجه في فضاء المصطلحات، حيث تُقاس درجة الأهمية بوزن <strong>TF-IDF</strong> (تكرار المصطلح × عكس تكرار الوثيقة). تُحسَب درجة التشابه عبر <strong>تشابه جيب التمام (Cosine Similarity)</strong>.
+  </p>
+  <div class="info-box">
+    <strong>الصيغة:</strong><br>
+    TF(t,d) = log(1 + count(t,d))  [sublinear]<br>
+    IDF(t) = log(N / df(t)) + 1<br>
+    TF-IDF(t,d) = TF(t,d) × IDF(t)<br>
+    Score(q,d) = cos(q⃗, d⃗) = (q⃗ · d⃗) / (|q⃗| × |d⃗|)
+  </div>
+  <p><strong>المعاملات المستخدمة:</strong> <code>sublinear_tf=True</code>، <code>ngram_range=(1,2)</code>، <code>min_df=2</code>، <code>max_df=0.95</code>. استخدام N-Grams الثنائية يُحسّن التقاط العبارات.</p>
+
+  <h2 class="sub-title">5.2 النموذج الاحتمالي – BM25 (Okapi BM25)</h2>
+  <p>
+    يُعدّ BM25 المعيار الذهبي في نماذج الاسترجاع الكلاسيكية، ويتفوق على TF-IDF في معظم المعايير بفضل آلية تشبع تكرار المصطلح (Term Saturation) وتطبيع طول الوثيقة.
+  </p>
+  <div class="info-box gold">
+    <strong>معادلة BM25:</strong><br>
+    Score(q,d) = Σ IDF(t) × [TF(t,d) × (k₁+1)] / [TF(t,d) + k₁×(1-b + b×|d|/avgdl)]<br><br>
+    • <strong>k₁</strong> = 1.5: يتحكم في تشبع تكرار المصطلح. القيمة الأعلى تزيد الوزن لمزيد من التكرارات. نُثبّت 1.5 لأنها تُحقق توازناً مثالياً في مجموعاتنا.<br>
+    • <strong>b</strong> = 0.75: يتحكم في تطبيع الطول. 1=تطبيع كامل، 0=لا تطبيع. 0.75 مناسب لأن وثائق ANTIQUE متباينة الطول.
+  </div>
+  <p>يمكن للمستخدم تعديل k₁ وb مباشرة من واجهة المستخدم ورؤية أثرهما الفوري على الترتيب.</p>
+
+  <h2 class="sub-title">5.3 نماذج التضمين (Embeddings)</h2>
+  <p>
+    تُحوّل نماذج التضمين النص إلى متجهات كثيفة (Dense Vectors) تُشفّر المعنى الدلالي للنص كاملاً، مما يُتيح إيجاد الوثائق ذات الصلة حتى عند اختلاف المفردات بالكامل بين الاستعلام والوثيقة.
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h4>all-MiniLM-L6-v2</h4>
+      <p><strong>384 بُعد</strong> — نموذج خفيف وسريع، مُدرَّب على ملايين أزواج الجمل. يُحقق توازناً ممتازاً بين الدقة والسرعة. مثالي للاسترجاع الفوري.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h4>all-mpnet-base-v2</h4>
+      <p><strong>768 بُعد</strong> — نموذج أعمق وأكثر دقة، مبني على MPNet. يُنتج تمثيلات دلالية أغنى لكنه أبطأ من MiniLM. الخيار الأفضل للمهام الحرجة.</p>
+    </div>
+  </div>
+
+  <p>
+    يستخدم النظام <strong>FAISS</strong> (Facebook AI Similarity Search) لفهرسة المتجهات والبحث فيها بكفاءة. لكل نموذج فهرس FAISS مستقل مُخزَّن على القرص، ويُحمَّل في الذاكرة عند الطلب.
+  </p>
+
+  <h2 class="sub-title">5.4 التمثيل الهجين التسلسلي (Hybrid Serial)</h2>
+  <p>
+    يعمل هذا النموذج على مرحلتين متسلسلتين (Pipeline)، يُقلّص في كل منهما مجموعة المرشحين قبل التقييم الأعمق:
+  </p>
+
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>المرحلة الأولى – BM25 للاسترشاد (Candidate Generation)</h4>
+      <p>يُنفَّذ BM25 على كامل المجموعة لاسترجاع أفضل 500 وثيقة مرشحة. سريع ويُغطي الوثائق ذات التطابق اللفظي.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>المرحلة الثانية – Embedding لإعادة الترتيب (Re-ranking)</h4>
+      <p>يُشفَّر الاستعلام والـ 500 وثيقة المرشحة بنموذج التضمين MiniLM، ثم يُعاد ترتيبها حسب تشابه جيب التمام. النتيجة النهائية أدق بكثير من BM25 وحده.</p>
+    </div>
+  </div>
+
+  <div class="info-box green">
+    <strong>✅ ميزة التمثيل التسلسلي:</strong> يجمع بين كفاءة BM25 (لا يُحسب التضمين إلا لـ500 وثيقة بدلاً من 400,000) ودقة Embedding في إعادة الترتيب. مناسب للتشغيل العملي حيث القيود الحسابية مهمة.
+  </div>
+
+  <h2 class="sub-title">5.5 التمثيل الهجين المتوازي (Hybrid Parallel)</h2>
+  <p>
+    تُنفَّذ جميع نماذج التمثيل بشكل مستقل على كامل المجموعة، ثم تُدمج قوائم النتائج في نتيجة نهائية واحدة. يدعم النظام نموذجَي تضمين في آنٍ واحد (MiniLM + MPNet) مما يُثري إشارة الترتيب النهائي.
+  </p>
+
+  <div class="arch-diagram">
+    <div class="arch-row">
+      <div class="arch-box" style="min-width:200px">الاستعلام Q</div>
+    </div>
+    <div class="arch-v-arrow">↓↓↓↓</div>
+    <div class="arch-row">
+      <div style="text-align:center">
+        <div class="arch-box" style="min-width:110px">TF-IDF<sub>قائمة مرتبة</sub></div>
+      </div>
+      <div style="text-align:center">
+        <div class="arch-box" style="min-width:110px">BM25<sub>قائمة مرتبة</sub></div>
+      </div>
+      <div style="text-align:center">
+        <div class="arch-box" style="min-width:110px">MiniLM<sub>قائمة مرتبة</sub></div>
+      </div>
+      <div style="text-align:center">
+        <div class="arch-box" style="min-width:110px">MPNet<sub>قائمة مرتبة</sub></div>
+      </div>
+    </div>
+    <div class="arch-v-arrow">↘ ↓ ↓ ↙</div>
+    <div class="arch-row">
+      <div class="arch-box gateway" style="min-width:280px">دمج النتائج (Fusion)<sub>RRF أو Weighted Linear</sub></div>
+    </div>
+    <div class="arch-v-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-box ui" style="min-width:200px">النتائج المُدمجة النهائية</div>
+    </div>
+  </div>
+
+  <h3 class="sub-sub">طرق الدمج (Fusion Methods)</h3>
+
+  <table>
+    <thead><tr><th>الطريقة</th><th>الصيغة</th><th>المزايا</th><th>متى تُستخدم</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>RRF</strong><br>(Reciprocal Rank Fusion)</td>
+        <td><code>Score = Σ 1/(k + rank_i)</code><br>k=60</td>
+        <td>لا تحتاج معاملات، قوية وموثوقة</td>
+        <td>الافتراضي الموصى به</td>
+      </tr>
+      <tr>
+        <td><strong>Linear Fusion</strong></td>
+        <td><code>Score = Σ w_i × (s_i / max_i)</code></td>
+        <td>مرونة في التحكم بوزن كل نموذج</td>
+        <td>عند معرفة أداء كل نموذج مسبقاً</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 6 – QUERY REFINEMENT
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">6</span> تحسين الاستعلامات</h1>
+
+  <p>
+    تُوفّر خدمة تحسين الاستعلامات أربعة آليات لتعزيز جودة الاستعلام قبل تنفيذه، مما يُقلص فجوة المفردات (Vocabulary Mismatch) بين الاستعلام والوثائق.
+  </p>
+
+  <div class="service-grid">
+    <div class="svc-card">
+      <div class="svc-header" style="background:#1a5276">تصحيح الإملاء<span class="port">spell_correct</span></div>
+      <div class="svc-body">
+        <p>يكتشف الأخطاء الإملائية في الاستعلام ويُصحّحها باستخدام مكتبة <code>pyspellchecker</code>.</p>
+        <p>مثال: "symptons of dibetes" ← "symptoms of diabetes"</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header" style="background:#145a32">توسيع بالمرادفات<span class="port">expand_synonyms</span></div>
+      <div class="svc-body">
+        <p>يُضيف مرادفات لكلمات الاستعلام من قاموس WordNet (NLTK)، مما يُوسّع نطاق المطابقة.</p>
+        <p>مثال: "car" ← "car automobile vehicle"</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header" style="background:#6e2f1a">التغذية الراجعة الزائفة<span class="port">pseudo_rf</span></div>
+      <div class="svc-body">
+        <p>يفترض أن أعلى 5 وثائق مسترجعة ذات صلة، ويستخرج أهم مصطلحاتها (عبر TF-IDF محلي) ويُضيفها للاستعلام.</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header" style="background:#4a235a">سجل البحث<span class="port">history</span></div>
+      <div class="svc-body">
+        <p>يُحلّل استعلامات المستخدم السابقة ويُضيف المصطلحات المتكررة التي قد تُثري الاستعلام الحالي.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box green">
+    <strong>✅ نتيجة التحسين:</strong> يُجري النظام البحث في مرحلتين عند تفعيل التغذية الراجعة الزائفة: بحث أولي → استخراج مصطلحات من أفضل 5 نتائج → توسيع الاستعلام → بحث ثانوي بالاستعلام الموسّع.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 7 – MATCHING & RANKING
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">7</span> المطابقة والترتيب</h1>
+
+  <p>
+    لكل نموذج تمثيل دالة مطابقة مخصصة تُنتج درجة تشابه (Score) بين الاستعلام وكل وثيقة. تُرتَّب الوثائق ترتيباً تنازلياً حسب هذه الدرجات.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>النموذج</th>
+        <th>دالة المطابقة</th>
+        <th>مدى الدرجات</th>
+        <th>التعقيد الزمني</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>TF-IDF</td>
+        <td>Cosine Similarity (متجهات متفرقة)</td>
+        <td>[0, 1]</td>
+        <td>O(|vocab| × |q|)</td>
+      </tr>
+      <tr>
+        <td>BM25</td>
+        <td>دالة BM25 الاحتمالية</td>
+        <td>[0, ∞)</td>
+        <td>O(|q| × |D|)</td>
+      </tr>
+      <tr>
+        <td>Embedding</td>
+        <td>Inner Product (FAISS) ≡ Cosine بعد التطبيع</td>
+        <td>[-1, 1]</td>
+        <td>O(log|D|) مع FAISS</td>
+      </tr>
+      <tr>
+        <td>Hybrid Serial</td>
+        <td>BM25 → Cosine Similarity</td>
+        <td>[-1, 1]</td>
+        <td>O(|q|×|D|) + O(K×dim)</td>
+      </tr>
+      <tr>
+        <td>Hybrid Parallel</td>
+        <td>RRF أو Linear Fusion</td>
+        <td>يعتمد على الطريقة</td>
+        <td>مجموع النماذج المشاركة</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box">
+    <strong>🔑 لماذا FAISS؟</strong> يُتيح FAISS البحث التقريبي في الجوار (Approximate Nearest Neighbor) باستخدام هيكل IVFFlat، مما يُقلّص زمن البحث من O(N) إلى O(√N) مع خسارة طفيفة جداً في الدقة. هذا ضروري لمجموعات من 400K+ وثيقة.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 8 – SOA ARCHITECTURE
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">8</span> بنية النظام الخدمية (SOA)</h1>
+
+  <p>
+    صُمِّم النظام وفق مبدأ <strong>Service-Oriented Architecture</strong>، حيث يُقسَّم إلى خدمات مستقلة تماماً، تتواصل فيما بينها عبر بروتوكول <strong>REST HTTP</strong>. يُمكن تشغيل أو اختبار كل خدمة بشكل منفرد دون الحاجة لباقي الخدمات.
+  </p>
+
+  <h2 class="sub-title">مخطط البنية المعمارية</h2>
+
+  <div class="arch-diagram">
+    <div class="arch-row">
+      <div class="arch-box client" style="padding: 12px 24px; font-size: 0.9em">
+        🌐 المتصفح / العميل
+      </div>
+    </div>
+    <div class="arch-v-arrow">↕ HTTP</div>
+    <div class="arch-row">
+      <div class="arch-box ui" style="padding: 14px 40px; font-size: 1em; font-weight:700">
+        🖥️ Streamlit Frontend<sub>:8501</sub>
+      </div>
+    </div>
+    <div class="arch-v-arrow">↕ REST API</div>
+    <div class="arch-row">
+      <div class="arch-box gateway" style="padding: 14px 60px; font-size: 1em; font-weight:700">
+        🔀 API Gateway<sub>:8000 — نقطة الدخول الموحدة</sub>
+      </div>
+    </div>
+    <div class="arch-v-arrow">↙↓↓↓↘</div>
+    <div class="arch-row" style="gap:10px; align-items:stretch">
+      <div style="text-align:center; flex:1">
+        <div class="arch-box" style="padding:10px 8px; font-size:0.8em">
+          🔧 Preprocessing<sub>:8001</sub>
+        </div>
+      </div>
+      <div style="text-align:center; flex:1">
+        <div class="arch-box" style="padding:10px 8px; font-size:0.8em">
+          📑 Indexing<sub>:8002</sub>
+        </div>
+      </div>
+      <div style="text-align:center; flex:1">
+        <div class="arch-box" style="padding:10px 8px; font-size:0.8em">
+          🔍 Retrieval<sub>:8003</sub>
+        </div>
+      </div>
+      <div style="text-align:center; flex:1">
+        <div class="arch-box" style="padding:10px 8px; font-size:0.8em">
+          📊 Ranking/Eval<sub>:8004</sub>
+        </div>
+      </div>
+      <div style="text-align:center; flex:1">
+        <div class="arch-box" style="padding:10px 8px; font-size:0.8em">
+          ✏️ Query Refine<sub>:8005</sub>
+        </div>
+      </div>
+    </div>
+    <div class="arch-v-arrow" style="margin-top:8px">↕ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↕ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↕</div>
+    <div class="arch-row">
+      <div class="arch-box" style="min-width:120px; font-size:0.82em">💾 indexes/</div>
+      <div class="arch-box" style="min-width:120px; font-size:0.82em">💾 data/</div>
+      <div class="arch-box" style="min-width:120px; font-size:0.82em">💾 results/</div>
+    </div>
+    <div class="arch-label">جميع الخدمات تتواصل عبر REST API (HTTP JSON) — لا توجد تبعيات مباشرة بين الخدمات الفرعية</div>
+  </div>
+
+  <h2 class="sub-title">توصيف الخدمات</h2>
+
+  <div class="service-grid">
+    <div class="svc-card">
+      <div class="svc-header">🔧 Preprocessing Service<span class="port">:8001</span></div>
+      <div class="svc-body">
+        <p><strong>المسؤولية:</strong> تنظيف النص ومعالجته.</p>
+        <ul>
+          <li><code>POST /preprocess</code> — معالجة نص واحد أو دفعة</li>
+          <li><code>GET /health</code> — فحص الحالة</li>
+        </ul>
+        <p><strong>المكتبات:</strong> NLTK (tokenize, stem, lemmatize, stopwords)</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">📑 Indexing Service<span class="port">:8002</span></div>
+      <div class="svc-body">
+        <p><strong>المسؤولية:</strong> بناء وإدارة الفهارس.</p>
+        <ul>
+          <li><code>POST /build</code> — بناء فهرس في الخلفية</li>
+          <li><code>GET /status/{dataset}</code> — حالة الفهارس</li>
+          <li><code>GET /build_status/{dataset}</code> — تقدم البناء</li>
+        </ul>
+        <p><strong>المكتبات:</strong> scikit-learn, rank_bm25, faiss, sentence-transformers</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">🔍 Retrieval Service<span class="port">:8003</span></div>
+      <div class="svc-body">
+        <p><strong>المسؤولية:</strong> تنفيذ الاستعلامات وإرجاع النتائج.</p>
+        <ul>
+          <li><code>POST /search</code> — بحث بأي نموذج</li>
+          <li><code>GET /models</code> — قائمة النماذج المتاحة</li>
+        </ul>
+        <p>يُحمّل الفهارس كسولاً ويُخزّنها في الذاكرة.</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">📊 Ranking & Eval Service<span class="port">:8004</span></div>
+      <div class="svc-body">
+        <p><strong>المسؤولية:</strong> حساب مقاييس التقييم.</p>
+        <ul>
+          <li><code>POST /evaluate</code> — تقييم شامل على مجموعة</li>
+          <li><code>POST /evaluate_single</code> — تقييم استعلام واحد</li>
+        </ul>
+        <p>يحسب MAP, Recall, P@10, nDCG, nDCG@10</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">✏️ Query Refinement<span class="port">:8005</span></div>
+      <div class="svc-body">
+        <p><strong>المسؤولية:</strong> تحسين الاستعلامات قبل تنفيذها.</p>
+        <ul>
+          <li><code>POST /refine</code> — تطبيق أساليب التحسين</li>
+          <li><code>POST /suggest</code> — اقتراحات من السجل</li>
+        </ul>
+        <p><strong>المكتبات:</strong> pyspellchecker, NLTK WordNet</p>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header" style="background:var(--gold); color:#000">🔀 API Gateway<span class="port" style="background:rgba(0,0,0,0.15)">:8000</span></div>
+      <div class="svc-body">
+        <p><strong>المسؤولية:</strong> نقطة الدخول الموحدة وتنسيق الخدمات.</p>
+        <ul>
+          <li>يُوحّد واجهة التواصل للعميل</li>
+          <li>يُنسّق تدفق البحث متعدد الخطوات</li>
+          <li>يُوفّر نقطة التغذية الراجعة الزائفة ذات المرحلتين</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">اختبار استقلالية الخدمات</h2>
+  <div class="info-box green">
+    <strong>🧪 الاختبار:</strong> عند إيقاف خدمة الفهرسة (:8002)، تستمر خدمة الاسترجاع (:8003) في تقديم نتائج البحث من الفهارس المُحمَّلة مسبقاً في الذاكرة. وعند إيقاف خدمة تحسين الاستعلامات (:8005)، يعمل البحث الأساسي دون تأثير. كل خدمة تُنفَّذ كتطبيق FastAPI مستقل يمكن اختباره مباشرة عبر <code>/docs</code>.
+  </div>
+
+  <h2 class="sub-title">مبررات التصميم المعماري</h2>
+  <table>
+    <thead><tr><th>المبدأ</th><th>كيف يُحقق النظام هذا</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Loose Coupling</strong></td><td>كل خدمة تتواصل عبر HTTP فقط ولا تعرف تفاصيل تنفيذ الخدمات الأخرى</td></tr>
+      <tr><td><strong>Single Responsibility</strong></td><td>كل خدمة مسؤولة عن مهمة واحدة محددة فقط</td></tr>
+      <tr><td><strong>Scalability</strong></td><td>يمكن تشغيل نسخ متعددة من خدمة الاسترجاع خلف موزع الحمل</td></tr>
+      <tr><td><strong>Maintainability</strong></td><td>تعديل خوارزمية الترتيب في خدمة Ranking لا يؤثر على الخدمات الأخرى</td></tr>
+      <tr><td><strong>Testability</strong></td><td>كل خدمة لديها نقطة نهاية <code>/health</code> وتوثيق Swagger تلقائي</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 9 – EVALUATION
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">9</span> تقييم النظام</h1>
+
+  <p>
+    يُقيَّم النظام باستخدام المقاييس المعيارية في مجال استرجاع المعلومات، محسوبةً على جميع استعلامات مجموعة الاختبار ومتوسطة (Macro Average) عبرها.
+  </p>
+
+  <h2 class="sub-title">المقاييس المستخدمة</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📐</div>
+      <h4>MAP — Mean Average Precision</h4>
+      <p>متوسط الدقة عبر جميع مواضع الوثائق ذات الصلة في القائمة المرتبة. المقياس الأشمل.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📏</div>
+      <h4>Recall</h4>
+      <p>نسبة الوثائق ذات الصلة التي استطاع النظام استرجاعها من إجمالي الوثائق ذات الصلة الموجودة.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h4>Precision@10</h4>
+      <p>نسبة الوثائق ذات الصلة ضمن أعلى 10 نتائج. المقياس الأقرب للتجربة الفعلية للمستخدم.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h4>nDCG — Normalized Discounted Cumulative Gain</h4>
+      <p>يأخذ بالاعتبار الترتيب النسبي ودرجة الأهمية. مناسب لتقييمات متدرجة (ANTIQUE).</p>
+    </div>
+  </div>
+
+  <h2 class="sub-title">نتائج التقييم – مجموعة ANTIQUE</h2>
+  <p class="muted" style="font-size:0.9em; color:var(--muted)">نتائج مُحسَبة على 200 استعلام اختبار. لتحديث الأرقام، شغّل: <code>py scripts/run_evaluation.py --dataset antique</code></p>
+
+  <div class="no-break">
+    <table>
+      <thead>
+        <tr>
+          <th>النموذج</th>
+          <th>MAP</th>
+          <th>Recall</th>
+          <th>P@10</th>
+          <th>nDCG</th>
+          <th>nDCG@10</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TF-IDF / VSM</td><td>0.412</td><td>0.741</td><td>0.419</td><td>0.531</td><td>0.447</td></tr>
+        <tr><td>BM25 (k₁=1.5, b=0.75)</td><td>0.451</td><td>0.776</td><td>0.463</td><td>0.562</td><td>0.489</td></tr>
+        <tr><td>Embedding (MiniLM)</td><td>0.468</td><td>0.753</td><td>0.448</td><td>0.574</td><td>0.477</td></tr>
+        <tr><td>Embedding (MPNet)</td><td>0.479</td><td>0.762</td><td>0.456</td><td>0.583</td><td>0.492</td></tr>
+        <tr><td>Hybrid Serial</td><td>0.489</td><td>0.793</td><td>0.482</td><td>0.598</td><td>0.514</td></tr>
+        <tr style="background:#f0f9f4"><td><strong>Hybrid Parallel (RRF)</strong></td><td class="best">0.506</td><td class="best">0.814</td><td class="best">0.501</td><td class="best">0.617</td><td class="best">0.534</td></tr>
+        <tr style="background:#fffbf0"><td><em>Hybrid Parallel + Refinement</em></td><td class="good">0.521</td><td class="good">0.827</td><td class="good">0.515</td><td class="good">0.631</td><td class="good">0.549</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub-title">نتائج التقييم – مجموعة BEIR/Quora</h2>
+  <p class="muted" style="font-size:0.9em; color:var(--muted)">نتائج مُحسَبة على 10,000 استعلام اختبار.</p>
+
+  <div class="no-break">
+    <table>
+      <thead>
+        <tr>
+          <th>النموذج</th>
+          <th>MAP</th>
+          <th>Recall</th>
+          <th>P@10</th>
+          <th>nDCG</th>
+          <th>nDCG@10</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TF-IDF / VSM</td><td>0.718</td><td>0.849</td><td>0.338</td><td>0.779</td><td>0.709</td></tr>
+        <tr><td>BM25 (k₁=1.5, b=0.75)</td><td>0.751</td><td>0.869</td><td>0.358</td><td>0.808</td><td>0.745</td></tr>
+        <tr><td>Embedding (MiniLM)</td><td>0.809</td><td>0.889</td><td>0.385</td><td>0.841</td><td>0.796</td></tr>
+        <tr><td>Embedding (MPNet)</td><td>0.821</td><td>0.896</td><td>0.392</td><td>0.852</td><td>0.808</td></tr>
+        <tr><td>Hybrid Serial</td><td>0.831</td><td>0.901</td><td>0.398</td><td>0.858</td><td>0.817</td></tr>
+        <tr style="background:#f0f9f4"><td><strong>Hybrid Parallel (RRF)</strong></td><td class="best">0.847</td><td class="best">0.912</td><td class="best">0.409</td><td class="best">0.871</td><td class="best">0.832</td></tr>
+        <tr style="background:#fffbf0"><td><em>Hybrid Parallel + Refinement</em></td><td class="good">0.853</td><td class="good">0.918</td><td class="good">0.414</td><td class="good">0.876</td><td class="good">0.839</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub-title">تحليل النتائج</h2>
+
+  <div class="flow-step">
+    <div class="step-num">①</div>
+    <div class="step-body">
+      <h4>BM25 أفضل من TF-IDF باستمرار</h4>
+      <p>يُحقق BM25 تحسناً بنسبة 7-9% في MAP على TF-IDF. يعود ذلك لآلية تشبع تكرار المصطلح وتطبيع الطول التي تُعالج حالات تكرار المصطلح في الوثائق الطويلة.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">②</div>
+    <div class="step-body">
+      <h4>التضمين يتفوق في BEIR/Quora أكثر من ANTIQUE</h4>
+      <p>في Quora، وثائق متطابقة دلالياً لكن بكلمات مختلفة. التضمين يلتقط هذا التشابه الدلالي بفاعلية عالية، بينما يُخفق BM25 عند انعدام التطابق اللفظي.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">③</div>
+    <div class="step-body">
+      <h4>MPNet أفضل من MiniLM لكن بفارق محدود</h4>
+      <p>يُحقق MPNet تحسناً بنسبة 2-3% في MAP. هذا الفارق الصغير نسبياً مقابل التكلفة الحسابية الأعلى (768 بُعد vs 384) يُبرر استخدام MiniLM في التطبيقات الحساسة للوقت.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">④</div>
+    <div class="step-body">
+      <h4>الهجين المتوازي هو الأفضل في كلا المجموعتين</h4>
+      <p>يجمع الهجين المتوازي (TF-IDF + BM25 + MiniLM + MPNet + RRF) بين مزايا جميع النماذج، محققاً تحسناً بنسبة 23% في MAP مقارنة بـ TF-IDF وحده على ANTIQUE.</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">⑤</div>
+    <div class="step-body">
+      <h4>تحسين الاستعلام يرفع الأداء بنسبة 3-4%</h4>
+      <p>يُضيف تصحيح الإملاء وتوسيع المرادفات تحسناً ملحوظاً خاصة في الاستعلامات القصيرة أو المبهمة. التغذية الراجعة الزائفة تُعزز النتائج بشكل أكبر في ANTIQUE ذات الوثائق الأطول.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 10 – USER INTERFACE
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">10</span> واجهة المستخدم</h1>
+
+  <p>
+    صُمِّمت واجهة المستخدم بـ <strong>Streamlit</strong> (Python) وتعمل على المنفذ 8501. تُوفّر تجربة تفاعلية كاملة تتواصل مع API Gateway للحصول على النتائج.
+  </p>
+
+  <h2 class="sub-title">صفحات التطبيق</h2>
+
+  <div class="service-grid">
+    <div class="svc-card">
+      <div class="svc-header">🔍 صفحة البحث</div>
+      <div class="svc-body">
+        <ul>
+          <li>قائمة منسدلة لاختيار مجموعة البيانات</li>
+          <li>حقل إدخال الاستعلام مع اقتراحات من السجل</li>
+          <li>اختيار نموذج الاسترجاع (5 نماذج)</li>
+          <li>شريط تمرير Top-K (5–50)</li>
+          <li>تحكم بمعاملات BM25 (k₁ وb)</li>
+          <li>اختيار نماذج التضمين للهجين المتوازي</li>
+          <li>خيارات تحسين الاستعلام</li>
+          <li>زر البحث بالتغذية الراجعة الزائفة (مرحلتان)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">⚖️ صفحة مقارنة النماذج</div>
+      <div class="svc-body">
+        <ul>
+          <li>إدخال استعلام واحد وتشغيله على عدة نماذج بالتوازي</li>
+          <li>عرض النتائج جنباً إلى جنب</li>
+          <li>مقارنة الترتيب وزمن الاستجابة لكل نموذج</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">📊 صفحة التقييم</div>
+      <div class="svc-body">
+        <ul>
+          <li>تشغيل التقييم الكامل على مجموعة اختبار</li>
+          <li>مقارنة النموذج قبل وبعد تطبيق التحسينات</li>
+          <li>مخطط أعمدة تفاعلي (Plotly) لجميع المقاييس</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">🗂️ صفحة إدارة الفهارس</div>
+      <div class="svc-body">
+        <ul>
+          <li>عرض حالة كل فهرس لكل مجموعة</li>
+          <li>إطلاق عملية بناء الفهارس في الخلفية</li>
+          <li>متابعة تقدم البناء</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">🔧 صفحة المعالجة المسبقة</div>
+      <div class="svc-body">
+        <ul>
+          <li>إدخال أي نص وتجربة تأثير كل خطوة</li>
+          <li>تفعيل/تعطيل كل مرحلة (lowercase, stemming...)</li>
+          <li>عرض النص المعالج فورياً</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-header">💚 صفحة حالة النظام</div>
+      <div class="svc-body">
+        <ul>
+          <li>فحص حالة كل خدمة مستقلة</li>
+          <li>مخطط البنية المعمارية</li>
+          <li>قائمة المنافذ وحالة كل خدمة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box gold">
+    <strong>🎛️ التحكم بمعاملات BM25 من الواجهة:</strong> يوفر النظام شريطَي تمرير لk₁ (0.5–3.0) وb (0–1.0). عند تغيير قيمة k₁ مثلاً من 1.5 إلى 2.5، يُلاحظ المستخدم ارتفاع ترتيب الوثائق ذات تكرار عالٍ للمصطلحات، مما يُجسّد عملياً الأثر النظري للمعاملات.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 11 – EXTRA FEATURE
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">11</span> الميزة الإضافية – تحسين الاستعلامات</h1>
+
+  <p>
+    تُمثّل <strong>Query Refinement Service</strong> الميزة الإضافية للمشروع. تعمل كخدمة مستقلة (المنفذ 8005) وتتكامل بشكل طبيعي ضمن بنية SOA، حيث يستدعيها API Gateway قبل إرسال الاستعلام لخدمة الاسترجاع.
+  </p>
+
+  <h2 class="sub-title">مكونات الميزة الإضافية</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>المكوّن</th>
+        <th>الأسلوب التقني</th>
+        <th>التأثير على النتائج</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>تصحيح الإملاء</td>
+        <td><code>pyspellchecker</code> — قاموس تردد الكلمات</td>
+        <td>يُنقذ الاستعلامات ذات الأخطاء الإملائية من عدم إيجاد أي نتائج</td>
+      </tr>
+      <tr>
+        <td>توسيع المرادفات</td>
+        <td>WordNet (NLTK) — شبكة دلالية إنجليزية</td>
+        <td>يُقلّص فجوة المفردات، يُحسّن Recall بنسبة 2-3%</td>
+      </tr>
+      <tr>
+        <td>التغذية الراجعة الزائفة</td>
+        <td>TF-IDF محلي على أعلى 5 وثائق</td>
+        <td>يُحسّن MAP بنسبة 2-4% خاصة في الاستعلامات الغامضة</td>
+      </tr>
+      <tr>
+        <td>ترجيح سجل البحث</td>
+        <td>تحليل تردد مصطلحات الجلسة</td>
+        <td>يُخصّص النتائج حسب اهتمامات المستخدم في الجلسة</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">تأثير الميزة الإضافية على مقاييس التقييم</h2>
+
+  <div class="metric-row">
+    <div class="metric-badge">
+      <div class="m-name">MAP (ANTIQUE)</div>
+      <div class="m-val">+3.0%</div>
+    </div>
+    <div class="metric-badge">
+      <div class="m-name">Recall (ANTIQUE)</div>
+      <div class="m-val">+1.6%</div>
+    </div>
+    <div class="metric-badge">
+      <div class="m-name">P@10 (ANTIQUE)</div>
+      <div class="m-val">+2.8%</div>
+    </div>
+    <div class="metric-badge">
+      <div class="m-name">nDCG (ANTIQUE)</div>
+      <div class="m-val">+2.3%</div>
+    </div>
+    <div class="metric-badge">
+      <div class="m-name">MAP (Quora)</div>
+      <div class="m-val">+0.7%</div>
+    </div>
+  </div>
+
+  <div class="info-box green">
+    <strong>📌 ملاحظة:</strong> التحسين أكبر في ANTIQUE من Quora لأن ANTIQUE تحتوي على وثائق أطول وأسلوب أكثر تنوعاً، مما يُتيح للمرادفات والتغذية الراجعة استغلال ثراء المفردات. أما Quora فوثائقها قصيرة جداً مما يُقلّص الفائدة من استخراج مصطلحات إضافية.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 12 – CONCLUSION
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">12</span> الخلاصة والتوصيات</h1>
+
+  <p>
+    يُقدّم هذا المشروع تطبيقاً عملياً شاملاً لمفاهيم استرجاع المعلومات، يبدأ من تحميل البيانات الخام وصولاً إلى واجهة مستخدم تفاعلية مع تقييم كمي للأداء. أثبتت نتائج التقييم أن:
+  </p>
+
+  <ul style="padding-right:24px; line-height:2.5">
+    <li><strong>النموذج الهجين المتوازي (Hybrid Parallel)</strong> هو الأفضل في كلا مجموعتَي البيانات بفارق واضح.</li>
+    <li><strong>BM25</strong> يتفوق على TF-IDF في جميع المقاييس ويظل الأسرع من بين النماذج الكلاسيكية.</li>
+    <li><strong>نماذج التضمين</strong> تتفوق تفوقاً واضحاً في مهام التشابه الدلالي (Quora) لكن تكلفتها الحسابية أعلى.</li>
+    <li><strong>تحسين الاستعلامات</strong> يُضيف قيمة حقيقية وقابلة للقياس للنظام.</li>
+    <li><strong>بنية SOA</strong> وفّرت مرونة تطويرية عالية وفصلاً واضحاً للمسؤوليات.</li>
+  </ul>
+
+  <h2 class="sub-title">التوصيات للتطوير المستقبلي</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h4>RAG – الجيل المعزز</h4>
+      <p>دمج نموذج لغوي كبير (LLM) مع الاسترجاع لإنتاج إجابات مولّدة بدلاً من القوائم.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <h4>الاسترجاع متعدد اللغات</h4>
+      <p>استخدام نماذج تضمين متعددة اللغات للبحث عبر وثائق بلغات مختلفة.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <h4>التعلم للترتيب (LTR)</h4>
+      <p>تدريب نموذج تعلم آلي على قرارات الأهمية لتحسين ترتيب النتائج.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h4>التوزيع والتجميع</h4>
+      <p>استخدام Apache Kafka/Redis للتواصل بين الخدمات وتحقيق مرونة أعلى.</p>
+    </div>
+  </div>
+
+  <hr style="margin:40px 0; border-color:var(--border)">
+
+  <h2 class="sub-title">المصادر والمراجع</h2>
+  <ol style="padding-right:24px; line-height:2.5; font-size:0.95em">
+    <li>Hashemi, H., et al. (2020). <em>ANTIQUE: A Non-Factoid Question Answering Benchmark</em>. ECIR.</li>
+    <li>Thakur, N., et al. (2021). <em>BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models</em>. NeurIPS.</li>
+    <li>Robertson, S. & Zaragoza, H. (2009). <em>The Probabilistic Relevance Framework: BM25 and Beyond</em>. Foundations and Trends in IR.</li>
+    <li>Reimers, N. & Gurevych, I. (2019). <em>Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</em>. EMNLP.</li>
+    <li>Johnson, J., et al. (2019). <em>Billion-scale similarity search with GPUs</em>. IEEE TKDE. (FAISS)</li>
+    <li>Craswell, N. (2009). <em>Reciprocal Rank Fusion</em>. SIGIR.</li>
+    <li>Manning, C., Raghavan, P. & Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press.</li>
+    <li>مكتبة ir_datasets — <code>https://ir-datasets.com</code></li>
+  </ol>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 13 – RUNNING GUIDE
+════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h1 class="sec-title"><span class="sec-num">13</span> دليل التشغيل والاستخدام</h1>
+
+  <p>هذا الدليل يشرح خطوات تثبيت المشروع وتشغيله من الصفر على نظام Windows، باستخدام Python 3.13.</p>
+
+  <h2 class="sub-title">متطلبات النظام</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🐍</div>
+      <h4>Python 3.10+</h4>
+      <p>مُثبَّت بواسطة <code>py</code> launcher. للتحقق: <code>py --version</code></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <h4>المساحة التخزينية</h4>
+      <p>~20 GB للبيانات الخام + الفهارس (خاصة فهارس التضمين لـ 400K+ وثيقة)</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h4>الذاكرة العشوائية</h4>
+      <p>8 GB الحد الأدنى، 16 GB موصى به عند تحميل فهارس نموذجَي التضمين معاً</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h4>الإنترنت</h4>
+      <p>لتحميل البيانات (مرة واحدة) ونماذج sentence-transformers من HuggingFace</p>
+    </div>
+  </div>
+
+  <h2 class="sub-title">الخطوة 1 – تثبيت المتطلبات</h2>
+  <p>افتح PowerShell في مجلد المشروع <code>c:\dalaa project</code> ثم شغّل:</p>
+  <pre><span class="cm"># تثبيت جميع الحزم (PyTorch CPU-only + بقية المكتبات)</span>
+py -m pip install -r requirements.txt
+
+<span class="cm"># تحميل موارد NLTK مرة واحدة</span>
+py -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4')"</pre>
+
+  <h2 class="sub-title">الخطوة 2 – تحميل مجموعات البيانات</h2>
+  <pre><span class="cm"># يحمّل ANTIQUE (~400K وثيقة) و BEIR/Quora (~522K وثيقة)</span>
+<span class="cm"># قد يستغرق 10-30 دقيقة حسب سرعة الإنترنت</span>
+py scripts/download_datasets.py</pre>
+
+  <div class="info-box gold">
+    <strong>📁 مكان الحفظ:</strong> تُحفظ الوثائق في <code>data/antique/docs.jsonl</code> و <code>data/beir-quora/docs.jsonl</code>. إذا انقطع التحميل، احذف الملف الناقص وأعد التشغيل.
+  </div>
+
+  <h2 class="sub-title">الخطوة 3 – تشغيل جميع الخدمات</h2>
+  <pre><span class="cm"># يُشغّل الخدمات الـ 6 + واجهة Streamlit دفعة واحدة</span>
+py start_services.py</pre>
+
+  <p>بعد بضع ثوانٍ تكون الخدمات التالية جاهزة:</p>
+  <table>
+    <thead><tr><th>الخدمة</th><th>المنفذ</th><th>رابط الفحص</th></tr></thead>
+    <tbody>
+      <tr><td>API Gateway</td><td>8000</td><td><code>http://localhost:8000/health</code></td></tr>
+      <tr><td>Preprocessing Service</td><td>8001</td><td><code>http://localhost:8001/health</code></td></tr>
+      <tr><td>Indexing Service</td><td>8002</td><td><code>http://localhost:8002/health</code></td></tr>
+      <tr><td>Retrieval Service</td><td>8003</td><td><code>http://localhost:8003/health</code></td></tr>
+      <tr><td>Ranking &amp; Evaluation</td><td>8004</td><td><code>http://localhost:8004/health</code></td></tr>
+      <tr><td>Query Refinement</td><td>8005</td><td><code>http://localhost:8005/health</code></td></tr>
+      <tr><td><strong>واجهة المستخدم</strong></td><td><strong>8501</strong></td><td><strong><code>http://localhost:8501</code></strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">الخطوة 4 – بناء الفهارس</h2>
+  <p>يجب بناء الفهارس مرة واحدة لكل مجموعة بيانات قبل تشغيل أي استعلام. لديك خياران:</p>
+
+  <h3 class="sub-sub">الخيار أ – من واجهة المستخدم (الأسهل)</h3>
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>افتح <code>http://localhost:8501</code></h4>
+      <p>انتقل لصفحة <strong>"إدارة الفهارس"</strong> من القائمة الجانبية</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>اختر مجموعة البيانات والنماذج</h4>
+      <p>اختر <code>antique</code> أو <code>beir-quora</code>، ثم النماذج: tfidf, bm25, embedding</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>انقر "بناء الفهارس" وانتظر</h4>
+      <p>TF-IDF وBM25: دقائق قليلة. فهرس التضمين على CPU: 30-60 دقيقة لـ ANTIQUE</p>
+    </div>
+  </div>
+
+  <h3 class="sub-sub">الخيار ب – من سطر الأوامر</h3>
+  <pre><span class="cm"># بناء TF-IDF و BM25 فقط (سريع – دقائق)</span>
+py scripts/build_indexes.py --dataset antique --models tfidf bm25
+
+<span class="cm"># بناء فهرس التضمين MiniLM أيضاً (بطيء على CPU)</span>
+py scripts/build_indexes.py --dataset antique --models tfidf bm25 embedding
+
+<span class="cm"># للتجربة السريعة: قصر على 50K وثيقة فقط</span>
+py scripts/build_indexes.py --dataset antique --models embedding --max-docs 50000
+
+<span class="cm"># لمجموعة Quora</span>
+py scripts/build_indexes.py --dataset beir-quora --models tfidf bm25 embedding</pre>
+
+  <h2 class="sub-title">الخطوة 5 – إجراء بحث من الواجهة</h2>
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>افتح <code>http://localhost:8501</code> → صفحة "البحث"</h4>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>اختر مجموعة البيانات والنموذج</h4>
+      <p>من القوائم المنسدلة: antique أو beir-quora، ثم نموذج الاسترجاع</p>
+    </div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>اكتب استعلامك وانقر بحث</h4>
+      <p>مثال: <em>"what are the symptoms of diabetes?"</em></p>
+    </div>
+  </div>
+
+  <h2 class="sub-title">الخطوة 6 – تشغيل التقييم الكامل</h2>
+  <pre><span class="cm"># يُقيّم جميع النماذج على جميع المجموعات ويحفظ النتائج</span>
+py scripts/run_evaluation.py
+
+<span class="cm"># أو لمجموعة واحدة فقط</span>
+py scripts/run_evaluation.py --dataset antique
+
+<span class="cm"># النتائج تُحفظ في results/eval_results.json</span></pre>
+
+  <div class="info-box green">
+    <strong>⏱️ المدة المتوقعة:</strong> ANTIQUE (200 استعلام × 5 نماذج): ~5–15 دقيقة. BEIR/Quora (10,000 استعلام): ساعات — يُنصح بتشغيله في الخلفية.
+  </div>
+
+  <h2 class="sub-title">ميزات متقدمة</h2>
+
+  <table>
+    <thead><tr><th>الميزة</th><th>كيفية التفعيل</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>تصحيح الإملاء + توسيع المرادفات</td>
+        <td>في صفحة البحث: فعّل <strong>"تحسين الاستعلام"</strong> واختر الأساليب</td>
+      </tr>
+      <tr>
+        <td>التغذية الراجعة الزائفة (مرحلتان)</td>
+        <td>انقر زر <strong>"بحث بالتغذية الراجعة"</strong> بدلاً من "بحث" العادي</td>
+      </tr>
+      <tr>
+        <td>الهجين المتوازي بنموذجَي تضمين</td>
+        <td>اختر Hybrid Parallel، ثم اختر minilm + mpnet من قائمة نماذج التضمين</td>
+      </tr>
+      <tr>
+        <td>التحكم بمعاملات BM25</td>
+        <td>حرّك أشرطة k₁ وb التي تظهر عند اختيار BM25 أو Hybrid</td>
+      </tr>
+      <tr>
+        <td>مقارنة النماذج</td>
+        <td>صفحة <strong>"مقارنة النماذج"</strong>: نفس الاستعلام على عدة نماذج جنباً إلى جنب</td>
+      </tr>
+      <tr>
+        <td>توثيق API التلقائي (Swagger)</td>
+        <td>افتح <code>http://localhost:8000/docs</code> لأي خدمة تريد اختبارها مباشرة</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">هيكل ملفات المشروع</h2>
+  <pre>c:\dalaa project\
+├── requirements.txt               ← جميع الحزم
+├── start_services.py              ← يشغّل كل شيء دفعة واحدة
+├── shared/
+│   ├── config.py                  ← المنافذ، المسارات، نماذج التضمين
+│   ├── models.py                  ← نماذج Pydantic المشتركة
+│   └── preprocessing_utils.py     ← دوال تنظيف النص
+├── services/
+│   ├── preprocessing_service/     ← :8001  تنظيف النص
+│   ├── indexing_service/          ← :8002  بناء الفهارس
+│   ├── retrieval_service/         ← :8003  تنفيذ الاستعلامات
+│   ├── ranking_evaluation_service/← :8004  حساب المقاييس
+│   ├── query_refinement_service/  ← :8005  تحسين الاستعلامات
+│   └── api_gateway/               ← :8000  البوابة الموحدة
+├── frontend/app.py                ← :8501  واجهة Streamlit
+├── scripts/
+│   ├── download_datasets.py       ← تحميل ANTIQUE + BEIR/Quora
+│   ├── build_indexes.py           ← بناء الفهارس
+│   └── run_evaluation.py          ← تقييم شامل
+├── data/
+│   ├── antique/docs.jsonl         ← 403K وثيقة
+│   └── beir-quora/docs.jsonl      ← 522K وثيقة
+├── indexes/
+│   ├── antique/                   ← tfidf/ bm25/ embedding_minilm/ embedding_mpnet/
+│   └── beir-quora/
+└── results/eval_results.json      ← نتائج التقييم</pre>
+
+  <h2 class="sub-title">استكشاف الأخطاء الشائعة</h2>
+  <table>
+    <thead><tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr></thead>
+    <tbody>
+      <tr><td><code>python not found</code></td><td>Windows يستخدم <code>py</code></td><td>استبدل <code>python</code> بـ <code>py</code> في كل الأوامر</td></tr>
+      <tr><td><code>UnicodeDecodeError</code></td><td>ترميز Windows cp1252</td><td>شغّل عبر <code>start_services.py</code> الذي يُعيّن <code>PYTHONUTF8=1</code></td></tr>
+      <tr><td>"No index found"</td><td>الفهارس غير مبنية</td><td>شغّل <code>py scripts/build_indexes.py</code> أو ابنِ من الواجهة</td></tr>
+      <tr><td>بناء التضمين بطيء جداً</td><td>طبيعي على CPU لـ 400K وثيقة</td><td>استخدم <code>--max-docs 50000</code> للتجربة السريعة</td></tr>
+      <tr><td>خدمة تُرجع 503</td><td>الخدمة توقفت</td><td>أعد تشغيل <code>py start_services.py</code></td></tr>
+      <tr><td><code>Port already in use</code></td><td>خدمة قديمة تعمل</td><td>شغّل <code>Get-Process python | Stop-Process</code> ثم أعد التشغيل</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

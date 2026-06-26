@@ -1,0 +1,30 @@
+# Core IR libraries
+ir-datasets>=0.5.5
+rank-bm25>=0.2.2
+scikit-learn>=1.3.0
+faiss-cpu>=1.7.4
+
+# NLP / text processing
+nltk>=3.8.1
+pyspellchecker>=0.8.1
+
+# Embeddings (torch installed separately below for CPU-only)
+sentence-transformers>=2.2.2
+
+# Web services
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+httpx>=0.25.0
+requests>=2.31.0
+
+# Frontend
+streamlit>=1.28.0
+plotly>=5.18.0
+
+# Utilities
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.11.0
+joblib>=1.3.2
+tqdm>=4.66.0
+python-dotenv>=1.0.0
